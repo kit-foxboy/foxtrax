@@ -5,8 +5,8 @@ const routes = {
   login: "/auth/login",
   logout: "/auth/logout",
   dashboard: "/dashboard",
-  locations: "/locations",
-  addLocation: "/locations/add",
+  locations: "/dashboard/locations",
+  addLocation: "/dashboard/locations/add",
 };
 
 export function useNavigation() {

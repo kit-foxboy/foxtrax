@@ -62,15 +62,15 @@ bun run preview
 
 ## Attributions
 
-Project strongly inspired by w3cj's <a href="https://github.com/w3cj/nuxt-travel-log">Travel Log Project</a>. I greatly appreciate the work that went into that project and it was a great starting point for me to learn from. I already knew Vue and Bun, but your thorough explanation of the ins and outs of Nuxt were invaluable. The <a href="https://www.youtube.com/watch?v=DK93dqmJJYg">YouTube video</a> by Syntax accompanying his starter was immensely helpful. CJ and the Syntax team have my thanks. As always, I also thank the entire family tree of open source developers that make projects as easy to set up and deploy. Those of you with libraries 10 dependencies deep are the true unsung heroes and deserve more accolades than you'll ever get.
+Project strongly inspired by w3cj's [Travel Log Project](https://github.com/w3cj/nuxt-travel-log). I greatly appreciate the work that went into that project and it was a great starting point for me to learn from. I already knew Vue and Bun, but your thorough explanation of the ins and outs of Nuxt were invaluable. The [YouTube video](https://www.youtube.com/watch?v=DK93dqmJJYg) by Syntax accompanying his starter was immensely helpful. CJ and the Syntax team have my thanks. As always, I also thank the entire family tree of open source developers that make projects as easy to set up and deploy. Those of you with libraries 10 dependencies deep are the true unsung heroes and deserve more accolades than you'll ever get.
 
 ### Photos
 
-<a href="https://www.vecteezy.com/free-photos/old-map">Old Map Stock photos</a> by Vecteezy. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+[Old Map Stock photos](https://www.vecteezy.com/free-photos/old-map) by Vecteezy. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ### Icons
 
-<a href="https://icones.js.org/collection/streamline-plump">Streamline Plump</a> by antfu. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+[Streamline Plump](https://icones.js.org/collection/streamline-plump) by antfu. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## AI Usage
 
