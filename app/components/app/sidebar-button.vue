@@ -7,7 +7,7 @@ const props = defineProps<{
 const isOpen = useCookie("sidebar-is-open", { default: () => false });
 
 const route = useRoute();
-const activeClass = (route.path === props.href) ? "bg-base-100 text-primary" : "";
+const activeClass = computed(() => (route.path === props.href) ? "bg-base-100 text-primary" : "");
 </script>
 
 <template>
