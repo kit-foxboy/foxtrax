@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 const nav = useNavigation();
 const session = useUserSession();
-const user = session.user?.value;
+const user = computed(() => session.user?.value);
 // const isOpen = useCookie("sidebar-is-open", { default: () => false });
 </script>
 
