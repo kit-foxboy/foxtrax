@@ -4,7 +4,6 @@ import {
   integer,
   snakeCase,
   text,
-  uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 
 export const user = snakeCase.table("user", {
@@ -41,7 +40,6 @@ export const account = snakeCase.table(
   "account",
   {
     id: integer().primaryKey({ autoIncrement: true }),
-    issuer: text().notNull(),
     accountId: text().notNull(),
     providerId: text().notNull(),
     userId: integer()
@@ -50,20 +48,14 @@ export const account = snakeCase.table(
     accessToken: text(),
     refreshToken: text(),
     idToken: text(),
-    accessTokenExpiresAt: integer(),
-    refreshTokenExpiresAt: integer(),
+    accessTokenExpiresAt: integer({ mode: "timestamp_ms" }),
+    refreshTokenExpiresAt: integer({ mode: "timestamp_ms" }),
     scope: text(),
     password: text(),
     createdAt: integer({ mode: "timestamp_ms" }).notNull().$default(() => new Date()),
     updatedAt: integer({ mode: "timestamp_ms" }).notNull().$default(() => new Date()).$onUpdate(() => new Date()),
   },
-  table => [
-    uniqueIndex("account_issuer_accountId_uidx").on(
-      table.issuer,
-      table.accountId,
-    ),
-    index("account_userId_idx").on(table.userId),
-  ],
+  table => [index("account_userId_idx").on(table.userId)],
 );
 
 export const verification = snakeCase.table(

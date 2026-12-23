@@ -26,6 +26,22 @@ Start the development server on `http://localhost:3000`:
 bun run dev
 ```
 
+## Better Auth database upgrade
+
+Okay, this one is on me. I mismatched the versions in package.json and built the committed database around the wrong version. Luckily there aren't a lot of folks trying this out yet. The Better Auth 1.7.3 upgrade removes the `account.issuer` column and its index. Before applying the migration:
+
+1. Back up the database and pause authentication and account writes across all app instances.
+2. Check for duplicate account identities and resolve any results without merging different users:
+
+   ```sql
+   SELECT provider_id, account_id, count(*) FROM account
+   GROUP BY provider_id, account_id HAVING count(*) > 1;
+   ```
+
+3. If multiple provider connections shared an account row, identify and recover those links before removing issuer values. See the [Better Auth upgrade guide](https://www.better-auth.com/docs/guides/1-7-upgrade-guide#account-identity-keeps-the-provider-key).
+4. Apply the migration to the intended Turso database with `bun run db:migrate`, deploy the updated application, and restart all instances. The migration script uses `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`, not the local database path.
+5. Test an existing sign-in and a new account before resuming normal traffic.
+
 ## Production
 
 Build the application for production:
