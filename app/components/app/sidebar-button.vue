@@ -12,7 +12,7 @@ const activeClass = (route.path === props.href) ? "bg-base-100 text-primary" : "
 
 <template>
   <li class="p-1">
-    <NuxtLink :to="props.href" :class="activeClass" class="is-drawer-close:tooltip is-drawer-close:tooltip-right tooltip-primary" :data-tip="props.label" aria-label="navigation link">
+    <NuxtLink :to="props.href" :class="activeClass" class="is-drawer-close:tooltip is-drawer-close:tooltip-right tooltip-primary" :data-tip="props.label" :aria-label="`${props.label} navigation link`">
       <Icon :name="props.icon" size="24" />
       <EffectWrapper name="grow" :condition="isOpen" appear>
         <span class="inline-block whitespace-nowrap">{{ props.label }}</span>
